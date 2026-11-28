@@ -30,11 +30,18 @@ public class UserService {
 
     public User getUserById(UUID id) {
         return userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User not found"));
+    }
 
+    public boolean existsById(UUID id) {
+        return userRepository.existsById(id);
     }
 
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException("User not found"));
+    }
+
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
     }
 
     public User createUser(CreateUserCommand createUserCommand) {
