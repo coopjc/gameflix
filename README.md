@@ -17,18 +17,26 @@ This section documents how AI tools were used in this project.
 
 This section documents changes made to the project.
 
-| Date | Changes                                                          |
-|------|------------------------------------------------------------------|
-| 10/19 | Created User Model and Service                                   |
-| 10/19 | Created Auth Controller with Login/Registration Endpoints        |
+| Date  | Changes                                                         |
+|-------|-----------------------------------------------------------------|
+| 10/19 | Created User Model and Service                                  |
+| 10/19 | Created Auth Controller with Login/Registration Endpoints       |
 | 10/19 | Created User Controller with Authenticated Current User Endpoint |
-| 10/22 | Changed User ID from Long to UUID                                |
-| 10/22 | Removed Email from Authentication Token                          |
-| 10/22 | Created Game Model and Service                                   |
-| 10/22 | Created Catalog Service |
-| 10/22 | Created Catalog Controller with Authenticated Catalog Route |
-| 10/22 | Created Review Model and Service |
-| 11/1 | Created Review Controller |
+| 10/22 | Changed User ID from Long to UUID                               |
+| 10/22 | Removed Email from Authentication Token                         |
+| 10/22 | Created Game Model and Service                                  |
+| 10/22 | Created Catalog Service                                         |
+| 10/22 | Created Catalog Controller with Authenticated Catalog Route     |
+| 10/22 | Created Review Model and Service                                |
+| 11/1  | Created Review Controller                                       |
+| 11/22 | Added CRUD Endpoints to Review Controller                       |
+| 11/22 | Added CRUD Logic to Review Service                              |
+| 11/22 | Added Review Exceptions                                         |
+| 11/22 | Created Game Controller                                         |
+| 11/22 | Added getGameById Logic to Game Service                         |
+| 11/28 | Added getReviews Endpoint to User Controller                    |
+| 11/28 | Added Existence Check Logic to User Service             |
+
 
 
 ## Database
