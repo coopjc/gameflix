@@ -3,6 +3,9 @@ package com.gameflix.exception;
 import com.gameflix.exception.auth.InvalidCredentialsException;
 import com.gameflix.exception.auth.UnauthorizedException;
 import com.gameflix.exception.game.GameNotFoundException;
+import com.gameflix.exception.review.ReviewConflictException;
+import com.gameflix.exception.review.ReviewNotFoundException;
+import com.gameflix.exception.review.ReviewOwnershipException;
 import com.gameflix.exception.user.UserAlreadyExistsException;
 import com.gameflix.exception.user.UserNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -69,6 +72,41 @@ public class GlobalExceptionHandler {
         response.put("error", ex.getMessage());
 
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
+
+    // Review Exceptions
+
+    @ExceptionHandler(ReviewConflictException.class)
+    public ResponseEntity<Map<String, String>> handleReviewConflictException(ReviewConflictException ex) {
+        Map<String, String> response = new HashMap<>();
+
+        response.put("timestamp", Instant.now().toString());
+        response.put("status", HttpStatus.BAD_REQUEST.name());
+        response.put("error", ex.getMessage());
+
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(ReviewNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleReviewNotFoundException(ReviewNotFoundException ex) {
+        Map<String, String> response = new HashMap<>();
+
+        response.put("timestamp", Instant.now().toString());
+        response.put("status", HttpStatus.BAD_REQUEST.name());
+        response.put("error", ex.getMessage());
+
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ReviewOwnershipException.class)
+    public ResponseEntity<Map<String, String>> handleReviewOwnershipException(ReviewOwnershipException ex) {
+        Map<String, String> response = new HashMap<>();
+
+        response.put("timestamp", Instant.now().toString());
+        response.put("status", HttpStatus.BAD_REQUEST.name());
+        response.put("error", ex.getMessage());
+
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
     }
 
     // User Exceptions
