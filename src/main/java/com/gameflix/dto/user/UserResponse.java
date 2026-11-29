@@ -1,6 +1,7 @@
 package com.gameflix.dto.user;
 
 import com.gameflix.model.User;
+import com.gameflix.model.UserRole;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -9,6 +10,7 @@ public record UserResponse(
         UUID id,
         String email,
         String name,
+        UserRole role,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -17,6 +19,7 @@ public record UserResponse(
                 user.getId(),
                 user.getEmail(),
                 user.getName(),
+                user.getRole(),
                 user.getCreatedAt(),
                 user.getUpdatedAt()
         );

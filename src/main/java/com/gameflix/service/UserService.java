@@ -54,6 +54,7 @@ public class UserService {
         user.setEmail(createUserCommand.email());
         user.setPasswordHash(createUserCommand.passwordHash());
         user.setName(createUserCommand.name());
+        user.setRole(createUserCommand.role());
 
         return userRepository.save(user);
     }

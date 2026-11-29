@@ -4,7 +4,9 @@ import com.gameflix.dto.user.CreateUserCommand;
 import com.gameflix.dto.auth.LoginRequest;
 import com.gameflix.dto.auth.RegisterRequest;
 import com.gameflix.exception.auth.InvalidCredentialsException;
+import com.gameflix.exception.user.UserNotFoundException;
 import com.gameflix.model.User;
+import com.gameflix.model.UserRole;
 import com.gameflix.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -29,20 +31,27 @@ public class AuthService {
                 new CreateUserCommand(
                         request.email(),
                         passwordHash,
-                        request.name()
+                        request.name(),
+                        UserRole.USER
                 )
         );
 
-        return jwtService.generateToken(user.getId(), user.getEmail());
+        return jwtService.generateToken(user.getId(), user.getRole());
     }
 
     public String loginUser(LoginRequest request) {
-        User user = userService.getUserByEmail(request.email());
+        User user;
+
+        try {
+            user = userService.getUserByEmail(request.email());
+        } catch(UserNotFoundException ex) {
+            throw new InvalidCredentialsException("Invalid credentials");
+        }
 
         if(!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException("Invalid credentials");
         }
 
-        return jwtService.generateToken(user.getId(), user.getEmail());
+        return jwtService.generateToken(user.getId(), user.getRole());
     }
 }
