@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
+import com.gameflix.model.UserRole;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class JwtService {
         this.jwtDecoder = jwtDecoder;
     }
 
-    public String generateToken(UUID userId, String email) {
+    public String generateToken(UUID userId, UserRole role) {
         long expirationMin = 60;
         Instant now = Instant.now();
 
@@ -28,7 +29,9 @@ public class JwtService {
                 .issuedAt(now)
                 .expiresAt(now.plus(expirationMin, ChronoUnit.MINUTES))
                 .subject(String.valueOf(userId))
-                .claim("userId", userId).build();
+                .claim("id", userId)
+                .claim("role", role.toString())
+                .build();
 
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
 
