@@ -26,7 +26,7 @@ This section documents changes made to the project.
 | 10/22 | Removed Email from Authentication Token                          |
 | 10/22 | Created Game Model and Service                                   |
 | 10/22 | Created Catalog Service                                          |
-| 10/22 | Created Catalog Controller with Authenticated Catalog Route      |
+| 10/22 | Created Catalog Controller     |
 | 10/22 | Created Review Model and Service                                 |
 | 11/01 | Created Review Controller                                        |
 | 11/22 | Added CRUD Endpoints to Review Controller                        |
@@ -42,6 +42,9 @@ This section documents changes made to the project.
 | 11/30 | Added Genre and Release Year to Game                             |
 | 11/30 | Update Game Rating                                               | 
 | 11/30 | Added Catalog Search by Title, Genre, or Rating                  |
+| 11/30 | Added isAdminEdited to Review                                    |
+| 11/30 | Added CRUD Endpoints to Game Controller                          |
+| 11/30 | Added CRUD Logic to Game Service                                 |
 
 
  
