@@ -7,6 +7,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
+import java.time.Year;
 import java.util.UUID;
 
 @Entity
@@ -23,11 +24,14 @@ public class Game {
     private String title;
 
     @Column(nullable = false)
-    private String description;
+    private String genre;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GameRating rating;
+
+    @Column(nullable = false)
+    private Year releaseYear;
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -45,12 +49,16 @@ public class Game {
         return title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getGenre() {
+        return genre;
     }
 
     public GameRating getRating() {
         return rating;
+    }
+
+    public Year getReleaseYear() {
+        return releaseYear;
     }
 
     public Instant getCreatedAt() {
@@ -69,11 +77,15 @@ public class Game {
         this.title = title;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setGenre(String genre) {
+        this.genre = genre;
     }
 
     public void setRating(GameRating rating) {
         this.rating = rating;
+    }
+
+    public void setReleaseYear(Year releaseYear) {
+        this.releaseYear = releaseYear;
     }
 }
