@@ -3,7 +3,7 @@ package com.gameflix.controller;
 import com.gameflix.dto.catalog.CatalogResponse;
 import com.gameflix.dto.game.GameResponse;
 import com.gameflix.model.Game;
-import com.gameflix.service.CatalogService;
+import com.gameflix.service.GameService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -19,10 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/catalog")
 public class CatalogController {
 
-    private final CatalogService catalogService;
+    private final GameService gameService;
 
-    public CatalogController(CatalogService catalogService) {
-        this.catalogService = catalogService;
+    public CatalogController(GameService gameService) {
+        this.gameService = gameService;
     }
 
     @GetMapping
@@ -37,8 +37,24 @@ public class CatalogController {
 
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        Page<Game> catalog = catalogService.getCatalog(pageable);
+        Page<Game> catalog = gameService.getGames(pageable);
         Page<GameResponse> response = catalog.map(GameResponse::from);
+
+        return new ResponseEntity<>(CatalogResponse.from(response), HttpStatus.OK);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<CatalogResponse> searchCatalog(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String genre,
+            @RequestParam(required = false) String rating,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size)
+    {
+        Pageable pageable = PageRequest.of(page, Math.min(size, 100), Sort.by("title"));
+
+        Page<Game> search = gameService.searchGames(q, genre, rating, pageable);
+        Page<GameResponse> response = search.map(GameResponse::from);
 
         return new ResponseEntity<>(CatalogResponse.from(response), HttpStatus.OK);
     }
