@@ -76,6 +76,10 @@ public class ReviewService {
     public Review updateReview(UUID userId, UUID reviewId, UpdateReviewRequest request) {
         Review review = getOwnedReview(userId, reviewId);
 
+        if(userService.isAdmin(userId)) {
+            review.setAdminEdited(true);
+        }
+
         if(request.title() != null) {
             review.setTitle(request.title());
         }

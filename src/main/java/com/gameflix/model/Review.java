@@ -37,6 +37,9 @@ public class Review {
     @Enumerated(EnumType.STRING)
     private ReviewRating rating;
 
+    @Column(nullable = false)
+    private boolean isAdminEdited = false;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -69,6 +72,10 @@ public class Review {
         return rating;
     }
 
+    public boolean isAdminEdited() {
+        return isAdminEdited;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -99,5 +106,9 @@ public class Review {
 
     public void setRating(ReviewRating rating) {
         this.rating = rating;
+    }
+
+    public void setAdminEdited(boolean adminEdited) {
+        isAdminEdited = adminEdited;
     }
 }
