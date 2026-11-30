@@ -11,9 +11,7 @@ public record GameResponse(
         String title,
         String genre,
         String rating,
-        Year releaseYear,
-        Instant createdAt,
-        Instant updatedAt
+        Year releaseYear
 ) {
     public static GameResponse from(Game game) {
         return new GameResponse(
@@ -21,9 +19,7 @@ public record GameResponse(
                 game.getTitle(),
                 game.getGenre(),
                 game.getRating().toString(),
-                game.getReleaseYear(),
-                game.getCreatedAt(),
-                game.getUpdatedAt()
+                game.getReleaseYear()
         );
     }
 }
