@@ -17,27 +17,34 @@ This section documents how AI tools were used in this project.
 
 This section documents changes made to the project.
 
-| Date  | Changes                                                         |
-|-------|-----------------------------------------------------------------|
-| 10/19 | Created User Model and Service                                  |
-| 10/19 | Created Auth Controller with Login/Registration Endpoints       |
+| Date  | Changes                                                          |
+|-------|------------------------------------------------------------------|
+| 10/19 | Created User Model and Service                                   |
+| 10/19 | Created Auth Controller with Login/Registration Endpoints        |
 | 10/19 | Created User Controller with Authenticated Current User Endpoint |
-| 10/22 | Changed User ID from Long to UUID                               |
-| 10/22 | Removed Email from Authentication Token                         |
-| 10/22 | Created Game Model and Service                                  |
-| 10/22 | Created Catalog Service                                         |
-| 10/22 | Created Catalog Controller with Authenticated Catalog Route     |
-| 10/22 | Created Review Model and Service                                |
-| 11/1  | Created Review Controller                                       |
-| 11/22 | Added CRUD Endpoints to Review Controller                       |
-| 11/22 | Added CRUD Logic to Review Service                              |
-| 11/22 | Added Review Exceptions                                         |
-| 11/22 | Created Game Controller                                         |
-| 11/22 | Added getGameById Logic to Game Service                         |
-| 11/28 | Added getReviews Endpoint to User Controller                    |
-| 11/28 | Added Existence Check Logic to User Service             |
+| 10/22 | Changed User ID from Long to UUID                                |
+| 10/22 | Removed Email from Authentication Token                          |
+| 10/22 | Created Game Model and Service                                   |
+| 10/22 | Created Catalog Service                                          |
+| 10/22 | Created Catalog Controller with Authenticated Catalog Route      |
+| 10/22 | Created Review Model and Service                                 |
+| 11/01 | Created Review Controller                                        |
+| 11/22 | Added CRUD Endpoints to Review Controller                        |
+| 11/22 | Added CRUD Logic to Review Service                               |
+| 11/22 | Added Review Exceptions                                          |
+| 11/22 | Created Game Controller                                          |
+| 11/22 | Added getGameById Logic to Game Service                          |
+| 11/28 | Added getReviews Endpoint to User Controller                     |
+| 11/28 | Added Existence Check Logic to User Service                      |
+| 11/28 | Added Integration Tests for Game Service                         |
+| 11/29 | Added Role to User                                               |
+| 11/29 | Added Admin Access to Update/Delete Reviews                      |
+| 11/30 | Added Genre and Release Year to Game                             |
+| 11/30 | Update Game Rating                                               | 
+| 11/30 | Added Catalog Search by Title, Genre, or Rating                  |
 
 
+ 
 
 ## Database
 
@@ -46,9 +53,11 @@ This section documents database choices and how each table is created.
 **spring.jpa.hibernate.ddl-auto**: Update  
 I chose update so Hibernate creates and updates the tables automatically from my model classes, which lets me update models without having to manually migrate the schema. Since this is a class project, it's easier to keep deliverables up-to-date since data is never dropped.
 
-| Table | Statement |
-|-------|-----------|
-| Users | CREATE TABLE `users` (`id` bigint NOT NULL AUTO_INCREMENT,`created_at` datetime(6) NOT NULL,`email` varchar(255) NOT NULL,`name` varchar(255) NOT NULL,`password_hash` varchar(255) NOT NULL,`updated_at` datetime(6) NOT NULL,PRIMARY KEY (`id`),UNIQUE KEY `UK6dotkott2kjsp8vw4d0m25fb7` (`email`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+| Table  | Statement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Games  | CREATE TABLE `games` (`id` binary(16) NOT NULL,`created_at` datetime(6) NOT NULL,`rating` enum('AO','E','E10','M','RP','T') NOT NULL,`title` varchar(255) NOT NULL,`updated_at` datetime(6) NOT NULL,`genre` varchar(255) NOT NULL,`release_year` int NOT NULL,PRIMARY KEY (`id`), UNIQUE KEY `id_UNIQUE` (`id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;                                                                                                                                                                                                                                                                                                                                      |
+| Reviews | CREATE TABLE `reviews` (`id` binary(16) NOT NULL,`body` varchar(255) NOT NULL,`created_at` datetime(6) NOT NULL,`rating` enum('FIVE','FOUR','ONE','THREE','TWO') NOT NULL,`title` varchar(255) NOT NULL,`updated_at` datetime(6) NOT NULL,`game_id` binary(16) DEFAULT NULL,`user_id` binary(16) DEFAULT NULL, PRIMARY KEY (`id`), UNIQUE KEY `id_UNIQUE` (`id`), KEY `FK1cmcqkmc8g630wpn52m1mv8re` (`game_id`), KEY `FKcgy7qjc1r99dp117y9en6lxye` (`user_id`), CONSTRAINT `FK1cmcqkmc8g630wpn52m1mv8re` FOREIGN KEY (`game_id`) REFERENCES `games` (`id`), CONSTRAINT `FKcgy7qjc1r99dp117y9en6lxye` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci; |
+ | Users  | CREATE TABLE `users` (`id` binary(16) NOT NULL,`created_at` datetime(6) NOT NULL,`email` varchar(255) NOT NULL,`name` varchar(255) NOT NULL,`password_hash` varchar(255) NOT NULL,`updated_at` datetime(6) NOT NULL,`role` enum('ADMIN','USER') NOT NULL, PRIMARY KEY (`id`), UNIQUE KEY `UK6dotkott2kjsp8vw4d0m25fb7` (`email`), UNIQUE KEY `id_UNIQUE` (`id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci; |
 
 ## Security
 
