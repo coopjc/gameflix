@@ -8,9 +8,18 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record CreateReviewRequest(
-        @NotNull String gameId,
-        @NotBlank @Size(max = 255) String title,
-        @NotBlank @Size(max = 255) String body,
-        @NotNull ReviewRating rating
+        @NotNull(message = "Game ID is required")
+        String gameId,
+
+        @NotBlank(message = "Title is required")
+        @Size(max = 255, message = "Title cannot exceed 255 characters")
+        String title,
+
+        @NotBlank(message = "Body is required")
+        @Size(max = 255, message = "Body cannot exceed 255 characters")
+        String body,
+
+        @NotNull(message = "Rating is required")
+        ReviewRating rating
 ) {
 }

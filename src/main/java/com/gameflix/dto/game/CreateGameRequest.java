@@ -11,9 +11,19 @@ import jakarta.validation.constraints.Size;
 import java.time.Year;
 
 public record CreateGameRequest(
-        @NotBlank @Size(max = 255) String title,
-        @NotBlank @Size(max = 255) String genre,
-        @NotNull GameRating rating,
-        @NotNull @PastOrPresent Year releaseYear
+        @NotBlank(message = "Title is required")
+        @Size(max = 255, message = "Title cannot exceed 255 characters")
+        String title,
+
+        @NotBlank(message = "Genre is required")
+        @Size(max = 255, message = "Genre cannot exceed 255 characters")
+        String genre,
+
+        @NotNull(message = "Rating is required")
+        GameRating rating,
+
+        @NotNull(message = "Release year is required")
+        @PastOrPresent(message = "Invalid year format")
+        Year release_year
 ) {
 }
