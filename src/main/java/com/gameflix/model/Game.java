@@ -30,7 +30,7 @@ public class Game {
     @Enumerated(EnumType.STRING)
     private GameRating rating;
 
-    @Column(nullable = false)
+    @Column(name = "release_year", nullable = false)
     private Year releaseYear;
 
     @CreatedDate

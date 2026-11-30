@@ -37,7 +37,7 @@ public class Review {
     @Enumerated(EnumType.STRING)
     private ReviewRating rating;
 
-    @Column(nullable = false)
+    @Column(name = "is_admin_edited", nullable = false)
     private boolean isAdminEdited = false;
 
     @CreatedDate
