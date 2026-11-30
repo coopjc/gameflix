@@ -1,21 +1,23 @@
 package com.gameflix.model;
 
+import com.gameflix.exception.game.InvalidSearchException;
+
 public enum GameRating {
-    EVERYONE("Everyone"),
-    EVERYONE_TEN_PLUS("Everyone 10+"),
-    TEEN("Teen 13+"),
-    MATURE("Mature 17+"),
-    ADULTS_ONLY("Adults Only 18+"),
-    RATING_PENDING("Rating Pending");
+    E("E"),
+    E10("E10"),
+    T("T"),
+    M("M"),
+    AO("AO"),
+    RP("RP");
 
-    private String label;
+    private final String value;
 
-    GameRating(String label) {
-        this.label = label;
+    GameRating(String value) {
+        this.value = value;
     }
 
     @Override
     public String toString() {
-        return label;
+        return value;
     }
 }
