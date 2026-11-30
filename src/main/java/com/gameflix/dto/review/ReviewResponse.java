@@ -9,14 +9,14 @@ import java.util.UUID;
 
 public record ReviewResponse(
         UUID id,
-        UUID userId,
-        UUID gameId,
+        UUID user_id,
+        UUID game_id,
         String title,
         String body,
         ReviewRating rating,
-        boolean isAdminEdited,
-        Instant createdAt,
-        Instant updated
+        boolean is_admin_edited,
+        Instant created_at,
+        Instant updated_at
 ) {
     public static ReviewResponse from(Review review) {
         return new ReviewResponse(

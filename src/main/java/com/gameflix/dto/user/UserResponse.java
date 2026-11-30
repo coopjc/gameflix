@@ -11,8 +11,8 @@ public record UserResponse(
         String email,
         String name,
         UserRole role,
-        Instant createdAt,
-        Instant updatedAt
+        Instant created_at,
+        Instant updated_at
 ) {
     public static UserResponse from(User user) {
         return new UserResponse(

@@ -11,7 +11,7 @@ public record GameResponse(
         String title,
         String genre,
         String rating,
-        Year releaseYear
+        Year release_year
 ) {
     public static GameResponse from(Game game) {
         return new GameResponse(
