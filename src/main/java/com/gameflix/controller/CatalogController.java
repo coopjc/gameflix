@@ -4,16 +4,16 @@ import com.gameflix.dto.catalog.CatalogResponse;
 import com.gameflix.dto.game.GameResponse;
 import com.gameflix.model.Game;
 import com.gameflix.service.GameService;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/catalog")
@@ -26,7 +26,8 @@ public class CatalogController {
     }
 
     @GetMapping
-    public ResponseEntity<CatalogResponse> getCatalog(@RequestParam(defaultValue = "0") int page,
+    public ResponseEntity<CatalogResponse> getCatalog(@RequestParam(required = false) String id,
+                                                      @RequestParam(defaultValue = "0") int page,
                                                       @RequestParam(defaultValue = "10") int size,
                                                       @RequestParam(defaultValue = "id") String sortBy,
                                                       @RequestParam(defaultValue = "asc") String direction)
@@ -36,6 +37,12 @@ public class CatalogController {
                 : Sort.by(sortBy).ascending();
 
         Pageable pageable = PageRequest.of(page, size, sort);
+
+        if (id != null) {
+            Game game = gameService.getGameById(UUID.fromString(id));
+            Page<GameResponse> single = new PageImpl<>(List.of(GameResponse.from(game)));
+            return new ResponseEntity<>(CatalogResponse.from(single), HttpStatus.OK);
+        }
 
         Page<Game> catalog = gameService.getGames(pageable);
         Page<GameResponse> response = catalog.map(GameResponse::from);
