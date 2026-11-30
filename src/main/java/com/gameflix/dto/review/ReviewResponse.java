@@ -14,6 +14,7 @@ public record ReviewResponse(
         String title,
         String body,
         ReviewRating rating,
+        boolean isAdminEdited,
         Instant createdAt,
         Instant updated
 ) {
@@ -25,6 +26,7 @@ public record ReviewResponse(
                 review.getTitle(),
                 review.getBody(),
                 review.getRating(),
+                review.isAdminEdited(),
                 review.getCreatedAt(),
                 review.getUpdatedAt()
         );
