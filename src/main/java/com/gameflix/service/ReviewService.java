@@ -11,6 +11,7 @@ import com.gameflix.model.User;
 import com.gameflix.repository.ReviewRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,7 +45,7 @@ public class ReviewService {
 
     @Transactional
     public Review createReview(UUID userId, CreateReviewRequest request) {
-        Game game = gameService.getGameById(request.gameId());
+        Game game = gameService.getGameById(UUID.fromString(request.gameId()));
         User user = userService.getUserById(userId);
 
         if (reviewRepository.existsByGameIdAndUserId(game.getId(), userId)) {
@@ -63,13 +64,8 @@ public class ReviewService {
     }
 
     public Review getReviewById(UUID id) {
-        Optional<Review> review = reviewRepository.findById(id);
-
-        if(review.isEmpty()) {
-            throw new ReviewNotFoundException("Review not found");
-        }
-
-        return review.get();
+        return reviewRepository.findById(id)
+                .orElseThrow(() -> new ReviewNotFoundException("Review not found"));
     }
 
     public boolean existsById(UUID id) {
@@ -104,7 +100,9 @@ public class ReviewService {
     private Review getOwnedReview(UUID userId, UUID reviewId) {
         Review review = getReviewById(reviewId);
 
-        if(review.getUser().getId() != userId) {
+        if(userService.isAdmin(userId)) return review;
+
+        if(!review.getUser().getId().equals(userId)) {
             throw new ReviewOwnershipException("You don't own this review");
         }
 
