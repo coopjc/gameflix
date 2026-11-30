@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
 public record CreateReviewRequest(
-        @NotNull UUID gameId,
+        @NotNull String gameId,
         @NotBlank @Size(max = 255) String title,
         @NotBlank @Size(max = 255) String body,
         @NotNull ReviewRating rating
