@@ -6,8 +6,10 @@ import com.gameflix.dto.review.GetReviewsResponse;
 import com.gameflix.dto.review.ReviewResponse;
 import com.gameflix.dto.review.UpdateReviewRequest;
 import com.gameflix.model.Review;
+import com.gameflix.model.User;
 import com.gameflix.security.JwtService;
 import com.gameflix.service.ReviewService;
+import com.gameflix.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,11 +28,11 @@ import java.util.UUID;
 public class ReviewController {
 
     private final ReviewService reviewService;
-    private final JwtService jwtService;
+    private final UserService userService;
 
-    public ReviewController(ReviewService reviewService, JwtService jwtService) {
+    public ReviewController(ReviewService reviewService, UserService userService) {
         this.reviewService = reviewService;
-        this.jwtService = jwtService;
+        this.userService = userService;
     }
 
     @GetMapping("/me")
@@ -41,9 +43,9 @@ public class ReviewController {
         Sort sort = Sort.by("createdAt").descending();
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        UUID userId = jwtService.extractUserId(authToken);
+        User currentUser = userService.getCurrentUser(authToken);
 
-        Page<Review> reviews = reviewService.getReviewsByUser(userId, pageable);
+        Page<Review> reviews = reviewService.getReviewsByUser(currentUser.getId(), pageable);
         Page<ReviewResponse> response = reviews.map(ReviewResponse::from);
 
         return new ResponseEntity<>(GetReviewsResponse.from(response), HttpStatus.OK);
@@ -53,8 +55,8 @@ public class ReviewController {
     public ResponseEntity<ReviewResponse> createReview(@AuthenticationPrincipal Jwt authToken,
                                                        @Valid @RequestBody CreateReviewRequest request)
     {
-        UUID userId = jwtService.extractUserId(authToken);
-        Review review = reviewService.createReview(userId, request);
+        User currentUser = userService.getCurrentUser(authToken);
+        Review review = reviewService.createReview(currentUser.getId(), request);
         return new ResponseEntity<>(ReviewResponse.from(review), HttpStatus.CREATED);
     }
 
@@ -69,8 +71,8 @@ public class ReviewController {
                                                        @PathVariable UUID id,
                                                        @Valid @RequestBody UpdateReviewRequest request)
     {
-        UUID userId = jwtService.extractUserId(authToken);
-        Review review = reviewService.updateReview(userId, id, request);
+        User currentUser = userService.getCurrentUser(authToken);
+        Review review = reviewService.updateReview(currentUser.getId(), id, request);
         return new ResponseEntity<>(ReviewResponse.from(review), HttpStatus.OK);
     }
 
@@ -78,8 +80,8 @@ public class ReviewController {
     public ResponseEntity<Void> deleteReview(@AuthenticationPrincipal Jwt authToken,
                                        @PathVariable UUID id)
     {
-        UUID userId = jwtService.extractUserId(authToken);
-        reviewService.deleteReview(userId, id);
+        User currentUser = userService.getCurrentUser(authToken);
+        reviewService.deleteReview(currentUser.getId(), id);
         return ResponseEntity.noContent().build();
     }
 }
