@@ -68,10 +68,6 @@ public class ReviewService {
                 .orElseThrow(() -> new ReviewNotFoundException("Review not found"));
     }
 
-    public boolean existsById(UUID id) {
-        return reviewRepository.existsById(id);
-    }
-
     @Transactional
     public Review updateReview(UUID userId, UUID reviewId, UpdateReviewRequest request) {
         Review review = getOwnedReview(userId, reviewId);
