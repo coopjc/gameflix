@@ -4,6 +4,7 @@ import com.gameflix.dto.user.CreateUserCommand;
 import com.gameflix.exception.user.UserAlreadyExistsException;
 import com.gameflix.exception.user.UserNotFoundException;
 import com.gameflix.model.User;
+import com.gameflix.model.UserRole;
 import com.gameflix.repository.UserRepository;
 import com.gameflix.security.JwtService;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -57,5 +58,10 @@ public class UserService {
         user.setRole(createUserCommand.role());
 
         return userRepository.save(user);
+    }
+
+    public boolean isAdmin(UUID id) {
+        User user = getUserById(id);
+        return user.getRole() == UserRole.ADMIN;
     }
 }
