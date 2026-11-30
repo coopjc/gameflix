@@ -49,7 +49,7 @@ public class GameService {
         game.setTitle(request.title());
         game.setGenre(request.genre());
         game.setRating(request.rating());
-        game.setReleaseYear(request.releaseYear());
+        game.setReleaseYear(request.release_year());
 
         return gameRepository.save(game);
     }
